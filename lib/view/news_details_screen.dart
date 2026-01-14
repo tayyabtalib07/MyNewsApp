@@ -1,0 +1,154 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:my_news_app/Constants/AppColors.dart';
+import 'package:my_news_app/View/home_screen.dart';
+import 'package:my_news_app/models/categories_news_models.dart';
+import 'package:my_news_app/view/categories_screen.dart';
+
+class NewsDetailsScreen extends StatefulWidget {
+  final String newsImage,
+      newsTitle,
+      newsDate,
+      author,
+      description,
+      content,
+      source;
+  const NewsDetailsScreen({
+    Key? key,
+    required this.newsImage,
+    required this.newsTitle,
+    required this.newsDate,
+    required this.author,
+    required this.description,
+    required this.content,
+    required this.source,
+  }) : super(key: key);
+  // String getSource() {
+  //   return source;
+  // }
+
+  @override
+  State<NewsDetailsScreen> createState() => _NewsDetailsScreenState();
+}
+
+class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
+  //String newsSource = ;
+  final format = DateFormat('MMMM dd, yyyy');
+  //NewsDetailsScreen h = NewsDetailsScreen(source: ,);
+  // get getSource {
+  //   return Source().name;
+  // }
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).height * 1;
+    final height = MediaQuery.sizeOf(context).height * 1;
+    DateTime dateTime = DateTime.parse(widget.newsDate);
+    return Scaffold(
+      backgroundColor: backGroundColor,
+      appBar: AppBar(
+        backgroundColor: backGroundColor,
+        elevation: 0,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => HomeScreen(newsSource: 'cnn'),
+              ),
+            );
+          },
+          icon: Icon(Icons.arrow_back, color: primaryColor),
+        ),
+      ),
+      body: Stack(
+        children: [
+          Container(
+            height: height * 0.45,
+            child: ClipRRect(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(30),
+                topRight: Radius.circular(40),
+              ),
+              child: CachedNetworkImage(
+                imageUrl: widget.newsImage,
+                fit: BoxFit.fill,
+                placeholder: (context, url) => CircularProgressIndicator(),
+                errorWidget: (context, url, error) =>
+                    Center(child: Icon(Icons.error_outline, color: Colors.red)),
+              ),
+            ),
+          ),
+          Container(
+            height: height * 0.6,
+            margin: EdgeInsets.only(top: height * 0.4),
+            padding: EdgeInsets.only(top: 20, right: 20, left: 20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(30),
+                topRight: Radius.circular(40),
+              ),
+            ),
+            child: ListView(
+              children: [
+                Text(
+                  widget.newsTitle,
+                  style: GoogleFonts.poppins(
+                    fontSize: 20,
+                    color: Colors.black87,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                SizedBox(height: height * 0.02),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    InkWell(
+                      child: Text(
+                        widget.source,
+                        style: GoogleFonts.poppins(
+                          fontSize: 13,
+                          color: primaryColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                HomeScreen(newsSource: widget.source),
+                          ),
+                        );
+                      },
+                    ),
+                    Text(
+                      format.format(dateTime),
+                      style: GoogleFonts.poppins(
+                        fontSize: 12,
+                        color: Colors.black87,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: height * 0.03),
+                Text(
+                  widget.description,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    color: Colors.black87,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
